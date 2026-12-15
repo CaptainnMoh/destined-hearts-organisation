@@ -33,6 +33,7 @@ Visit `http://localhost:8000`.
 - `js/site-config.js` - contact and payment configuration
 - `js/main.js` - navigation, FAQ, gallery, donation and form behaviour
 - `images/logo/` - official and replaceable logo assets
+- `images/leadership/` - approved leadership photographs
 - `images/hero/` - homepage hero image
 - `images/children/` - children programme photography
 - `images/disability-inclusion/` - disability inclusion photography
@@ -73,7 +74,7 @@ recipientName: "",
 
 The page is currently configured for M-PESA Send Money to a registered phone number, not Paybill or Till.
 
-Set `recipientName` only after the organisation confirms the exact registered M-PESA name.
+The confirmed M-PESA recipient name is `Antony Aoko`. Keep it in `recipientName` unless the organisation supplies a change in writing.
 
 To switch to a Till:
 

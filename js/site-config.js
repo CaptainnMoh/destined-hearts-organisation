@@ -39,7 +39,7 @@ window.DHO = {
     tillNumber: "",
     paybillNumber: "",
     accountReference: "",
-    recipientName: "",
+    recipientName: "Antony Aoko",
     currency: "KES",
     suggestedAmounts: [100, 500, 1000, 2500, 5000],
     paymentInstructions: ""

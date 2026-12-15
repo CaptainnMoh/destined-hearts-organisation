@@ -28,6 +28,46 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  const counters = document.querySelectorAll("[data-count]");
+  if (counters.length) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animateCounter = function (element) {
+      if (element.dataset.counted === "true") return;
+      element.dataset.counted = "true";
+      const target = Number(element.getAttribute("data-count"));
+      const formatted = element.getAttribute("data-format") === "comma"
+        ? function (value) { return value.toLocaleString("en-KE"); }
+        : function (value) { return String(value); };
+      if (reducedMotion) {
+        element.textContent = formatted(target) + "+";
+        return;
+      }
+      const duration = 900;
+      const started = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - started) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = formatted(Math.round(target * eased)) + "+";
+        if (progress < 1) window.requestAnimationFrame(tick);
+      }
+      window.requestAnimationFrame(tick);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      counters.forEach(function (counter) { observer.observe(counter); });
+    } else {
+      counters.forEach(animateCounter);
+    }
+  }
+
   document.querySelectorAll("[data-faq]").forEach(function (item) {
     const button = item.querySelector("button");
     const panel = item.querySelector(".faq-panel");
