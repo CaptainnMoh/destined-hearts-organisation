@@ -1,0 +1,21 @@
+# Windows and PowerShell temporary files
+Microsoft/
+Thumbs.db
+Desktop.ini
+
+# Temporary image candidates
+_candidates/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
